@@ -1,0 +1,414 @@
+/* ============================================================
+   AI Industry Research — Bloomberg Terminal Theme
+   ============================================================ */
+
+@import url('https://rsms.me/inter/inter.css');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* ------------------------------------------------------------
+   GLOBAL — fonts & feature settings
+   ------------------------------------------------------------ */
+:root {
+  --vp-font-family-base: 'Inter var', 'Inter', system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+html {
+  font-feature-settings: 'tnum' 1, 'cv11' 1, 'ss03' 1, 'cv02' 1;
+}
+
+/* ------------------------------------------------------------
+   DARK MODE — main aesthetic
+   ------------------------------------------------------------ */
+.dark {
+  /* Backgrounds — deep black gradient */
+  --vp-c-bg: #0B0E14;
+  --vp-c-bg-alt: #0D1117;
+  --vp-c-bg-elv: #161B22;
+  --vp-c-bg-soft: #161B22;
+
+  /* Text — off-white scale */
+  --vp-c-text-1: #E6EDF3;
+  --vp-c-text-2: #8B949E;
+  --vp-c-text-3: #6E7681;
+
+  /* Borders */
+  --vp-c-divider: #21262D;
+  --vp-c-border: #30363D;
+  --vp-c-gutter: #21262D;
+
+  /* Brand — signature terminal green */
+  --vp-c-brand-1: #3DDC84;
+  --vp-c-brand-2: #4EE89A;
+  --vp-c-brand-3: #2BB970;
+  --vp-c-brand-soft: rgba(61, 220, 132, 0.16);
+
+  /* Container variants */
+  --vp-c-tip-1: #3DDC84;
+  --vp-c-tip-2: #2BB970;
+  --vp-c-tip-3: #1F8B53;
+  --vp-c-tip-soft: rgba(61, 220, 132, 0.14);
+
+  --vp-c-note-1: #58A6FF;
+  --vp-c-note-2: #4593E8;
+  --vp-c-note-soft: rgba(88, 166, 255, 0.12);
+
+  --vp-c-important-1: #BC8CFF;
+  --vp-c-important-soft: rgba(188, 140, 255, 0.12);
+
+  --vp-c-warning-1: #D29922;
+  --vp-c-warning-2: #BF8000;
+  --vp-c-warning-soft: rgba(210, 153, 34, 0.14);
+
+  --vp-c-danger-1: #F85149;
+  --vp-c-danger-2: #DA3633;
+  --vp-c-danger-soft: rgba(248, 81, 73, 0.14);
+
+  /* Custom color palette for tickers */
+  --color-up: #3DDC84;
+  --color-down: #F85149;
+  --color-flat: #8B949E;
+  --color-warning: #D29922;
+}
+
+/* Soft adjustments for light mode (still keep brand green) */
+:root:not(.dark) {
+  --vp-c-brand-1: #2BB970;
+  --vp-c-brand-2: #1F8B53;
+  --vp-c-brand-3: #166C40;
+  --vp-c-brand-soft: rgba(43, 185, 112, 0.14);
+}
+
+/* ------------------------------------------------------------
+   TYPOGRAPHY — headings tight, no uppercase (中英文友好)
+   ------------------------------------------------------------ */
+.vp-doc h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+.vp-doc h2 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: 1.6rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding-bottom: 0.5em;
+  margin-top: 3rem;
+}
+
+.vp-doc h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: 1.25rem;
+  margin-top: 2rem;
+}
+
+.vp-doc h4 {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--vp-c-text-2);
+  margin-top: 1.5rem;
+}
+
+.vp-doc p,
+.vp-doc li {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.vp-doc strong {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ------------------------------------------------------------
+   TABLES — Bloomberg style: dense, monospace numbers, zebra
+   ------------------------------------------------------------ */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  margin: 1.5rem 0;
+  font-size: 13.5px;
+  border-collapse: collapse;
+  border: 1px solid var(--vp-c-border);
+  font-feature-settings: 'tnum' 1;
+}
+
+.vp-doc table thead {
+  background: var(--vp-c-bg-elv);
+}
+
+.vp-doc table thead th {
+  padding: 9px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vp-c-text-2);
+  border-bottom: 1px solid var(--vp-c-border);
+}
+
+.vp-doc table tbody td {
+  padding: 9px 14px;
+  border-top: 1px solid var(--vp-c-divider);
+  vertical-align: top;
+  font-size: 13.5px;
+}
+
+.vp-doc table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.dark .vp-doc table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.012);
+}
+
+/* ------------------------------------------------------------
+   CODE — terminal green inline, dark blocks
+   ------------------------------------------------------------ */
+.vp-doc :not(pre) > code {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  font-size: 0.87em;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.dark .vp-doc div[class*='language-'] {
+  background: #0D1117;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc div[class*='language-'] code {
+  font-feature-settings: 'tnum' 0;
+}
+
+/* ------------------------------------------------------------
+   LINKS — subtle dashed underline, glow on hover
+   ------------------------------------------------------------ */
+.vp-doc a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(61, 220, 132, 0.25);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.vp-doc a:hover {
+  border-bottom-color: var(--vp-c-brand-1);
+}
+
+/* ------------------------------------------------------------
+   BLOCKQUOTES & CALLOUTS
+   ------------------------------------------------------------ */
+.vp-doc blockquote {
+  border-left: 2px solid var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 0.8em 1.2em;
+  margin: 1.2em 0;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc blockquote > p {
+  margin: 0.3em 0;
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------------
+   SIDEBAR — compact, uppercase group titles
+   ------------------------------------------------------------ */
+.VPSidebar {
+  font-size: 13px;
+}
+
+.VPSidebarItem.level-0 > .item .text {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--vp-c-text-3) !important;
+}
+
+.VPSidebarItem.level-1 .text,
+.VPSidebarItem.level-2 .text {
+  font-size: 13px !important;
+}
+
+.VPSidebarItem.is-active > .item .text,
+.VPSidebarItem.is-active > .item .link {
+  color: var(--vp-c-brand-1) !important;
+}
+
+/* ------------------------------------------------------------
+   NAV BAR
+   ------------------------------------------------------------ */
+.VPNavBar .title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.VPNavBar.has-sidebar .content {
+  background: var(--vp-c-bg);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+/* ------------------------------------------------------------
+   OUTLINE (right side)
+   ------------------------------------------------------------ */
+.VPDocAside {
+  font-size: 13px;
+}
+
+.VPDocAsideOutline .outline-title {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px !important;
+  color: var(--vp-c-text-3) !important;
+}
+
+/* ------------------------------------------------------------
+   HOMEPAGE HERO
+   ------------------------------------------------------------ */
+.VPHero .name {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.dark .VPHero .name .clip {
+  background: linear-gradient(120deg, #3DDC84 0%, #4EE89A 50%, #58A6FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.VPHero .text {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-2);
+}
+
+.VPHero .tagline {
+  font-size: 17px;
+  color: var(--vp-c-text-3);
+}
+
+/* ------------------------------------------------------------
+   FEATURE CARDS (homepage)
+   ------------------------------------------------------------ */
+.VPFeature {
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-soft);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+}
+
+.VPFeature .icon {
+  background: var(--vp-c-brand-soft);
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------
+   CUSTOM TICKER CLASSES (for inline use in markdown)
+   Usage: <span class="up">+47% YoY</span>
+   ------------------------------------------------------------ */
+.up,
+.gain {
+  color: var(--color-up);
+  font-feature-settings: 'tnum' 1;
+  font-weight: 500;
+}
+
+.down,
+.loss {
+  color: var(--color-down);
+  font-feature-settings: 'tnum' 1;
+  font-weight: 500;
+}
+
+.flat,
+.neutral {
+  color: var(--color-flat);
+  font-feature-settings: 'tnum' 1;
+}
+
+.warn {
+  color: var(--color-warning);
+  font-feature-settings: 'tnum' 1;
+}
+
+.mono {
+  font-family: var(--vp-font-family-mono);
+  font-feature-settings: 'tnum' 1;
+  font-size: 0.95em;
+}
+
+/* ------------------------------------------------------------
+   FOOTER & LAST UPDATED
+   ------------------------------------------------------------ */
+.VPDocFooter {
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.VPLastUpdated {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vp-c-text-3);
+}
+
+/* ------------------------------------------------------------
+   SEARCH (local)
+   ------------------------------------------------------------ */
+.DocSearch-Button {
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-soft);
+  border-radius: 6px;
+}
+
+.DocSearch-Button:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+/* ------------------------------------------------------------
+   SELECTION
+   ------------------------------------------------------------ */
+::selection {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+/* ------------------------------------------------------------
+   SCROLLBAR (Webkit)
+   ------------------------------------------------------------ */
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--vp-c-bg);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--vp-c-divider);
+  border-radius: 5px;
+  border: 2px solid var(--vp-c-bg);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--vp-c-border);
+}
